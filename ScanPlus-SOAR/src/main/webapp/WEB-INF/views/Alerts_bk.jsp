@@ -1,0 +1,1066 @@
+<%@ page contentType="text/html; charset=UTF-8"%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>ScanPlus-SOAR</title>
+<!-- plugins:css -->
+<style type="text/css">
+/* width */
+.box-body::-webkit-scrollbar {
+	width: 5px;
+}
+
+/* Track */
+.box-body::-webkit-scrollbar-track {
+	box-shadow: inset 0 0 5px #3b4046;
+	border-radius: 10px;
+}
+
+/* Handle */
+.box-body::-webkit-scrollbar-thumb {
+	background: #3b4046;
+	border-radius: 10px;
+}
+
+/* Handle on hover */
+.box-body::-webkit-scrollbar-thumb:hover {
+	background: #272a2e;
+}
+
+.card-title {
+	float: none !important;
+	text-align: center !important;
+	/*     font-weight: 600 !important; */
+	color: #fff !important;
+
+	/*     margin-bottom: 8% !important; */
+}
+
+table.table-bordered.dataTable th:last-child, table.table-bordered.dataTable th:last-child,
+	table.table-bordered.dataTable td:last-child, table.table-bordered.dataTable td:last-child
+	{
+	border-right-width: 2px !important;
+}
+
+.card-header:first-child {
+	border-bottom: 2px solid #6c757d;
+}
+
+.dataTables_wrapper .dataTable thead th {
+	border-bottom-width: thin !important;
+	color: white;
+	font-size: 12px;
+}
+
+.dataTables_scrollBody::-webkit-scrollbar-track {
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+	border-radius: 10px;
+	background-color: #454d55;
+}
+
+.dataTables_scrollBody::-webkit-scrollbar {
+	width: 12px;
+	background-color: #454d55;
+}
+
+.dataTables_scrollBody::-webkit-scrollbar-thumb {
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+	background-color: #63676b;
+}
+
+div.dataTables_wrapper div.dataTables_paginate {
+	margin-top: 1.5% !important;
+}
+
+div.dt-button-info {
+	background-color: #191c24 !important;
+}
+
+h2 {
+	background-color: #191c24 !important;
+}
+
+.card-footer {
+	border-top: 1px solid #343a40 !important;
+	background-color: rgba(0, 0, 0, .1);
+}
+/* .table-responsive { */
+/*     display: table; */
+/* } */
+/* .dataTables_scrollBody::-webkit-scrollbar-track { */
+/*     -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3); */
+/*     background-color: #F5F5F5; */
+/*     border-radius: 10px; */
+/* } */
+
+/* .dataTables_scrollBody::-webkit-scrollbar { */
+/*     width: 6px; */
+/*     background-color: #F5F5F5; */
+/* } */
+
+/* .dataTables_scrollBody::-webkit-scrollbar-thumb { */
+/*     background-color: #777; */
+/*     border-radius: 10px; */
+/* } */
+.card-title, .info-box-content {
+	font-size: 0.95rem !important;
+}
+
+</style>
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/js/Multiselect/bootstrap-multiselect.css"
+	type="text/css" />
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/static/assets/vendors/jvectormap/jquery-jvectormap.css">
+<link rel="shortcut icon"
+	href="<%=request.getContextPath()%>/static/assets/images/favicon.ico" />
+<!-- endinject -->
+<!-- Plugin css for this page -->
+
+<!-- End plugin css for this page -->
+
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/dataTables.bootstrap.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/responsive.bootstrap4.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/buttons.bootstrap.min.css">
+<!-- Daterange picker -->
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap-daterangepicker/daterangepicker.css">
+
+<!-- Date Picker -->
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css">
+<!-- Date Time Picker -->
+<link rel="stylesheet" type="text/css"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap-datetimepicker-master/css/bootstrap-datetimepicker.css">
+<link rel="stylesheet" type="text/css"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap-datetimepicker-master/css/bootstrap-datetimepicker.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/adminlte.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/fa/css/all.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/fa/css/fontawesome.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/fa/css/fontawesome.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/flags32.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/font-awesome/css/font-awesome.min.css">
+<link
+	href="<%=request.getContextPath()%>/resources/css/sweetalert/sweetalert2.min.css"
+	rel="stylesheet" type="text/css">
+	
+<link
+	href="<%=request.getContextPath()%>/resources/css/sweetalert/select.dataTables.min.css"
+	rel="stylesheet" type="text/css">
+<link
+	href="<%=request.getContextPath()%>/resources/css/JQueryBuilder/bootstrap.min.css"
+	rel="stylesheet" />
+<link
+	href="<%=request.getContextPath()%>/static/assets/resources/autocomplete/jquery-ui.css"
+	rel="stylesheet" />
+<!-- inject:css -->
+<script language="javascript" type="text/javascript">
+	window.location.hash = "no-back-button";
+	window.location.hash = "Again-No-back-button";//again because google chrome don't insert first hash into history
+	window.onhashchange = function() {
+		window.location.hash = "no-back-button";
+	}
+</script>
+
+<!-- endinject -->
+<style type="text/css">
+.dark-mode {
+	background-color: #191c24 !important;
+	color: #fff;
+}
+
+.nirvana-summary-title {
+	font-size: 12px;
+}
+
+.nirvana-summary-value {
+	font-size: 14px;
+	color: #e97531;
+}
+
+.nirvana-card-color {
+	background-color: #13152a !important;
+}
+
+.nirvana-summary-card {
+	/* border-top: 2px solid #3365f1 !important; */
+	border-top: 0xp solid #3365f1 !important;
+	border-bottom: 2px solid #3365f1 !important;
+	padding: 0px 0px !important;
+	background-color: rgb(21 37 48/ 93%) !important; //
+	border-top: $card-border-width solid$card-border-color;
+	background-color: rgb(21 37 48/ 93%) !important;
+	margin-top: 1%;
+}
+
+.nirvana-card-border-r {
+	border-right: 0xp solid #ffffff !important;
+}
+
+.nirvana-content-bg-color {
+	background-color: #1e1e2f !important;
+}
+
+.nirvana-stick-to-top {
+	/* border-top: 2px solid #3365f1 !important; */
+	padding: 0px 0.75rem !important;
+}
+
+.searchBAr-color {
+	background-color: #13152a !important;
+	color: white;
+	border-block-end-color: grey;
+	border-block-start-color: grey;
+	border-left-color: grey;
+	border-right-color: grey;
+}
+
+.table-hover tbody tr:hover td {
+	background: #414564;
+	color: white;
+	/*  opacity: 1; */
+}
+
+table.dataTable tbody>tr.selected, table.dataTable tbody>tr>.selected {
+	background-color: #414564;
+}
+
+table.table-bordered.dataTable tbody th, table.table-bordered.dataTable tbody td
+	{
+	border-bottom-width: 0;
+	font-size: 12px;
+}
+
+#no-scroll-div1 {
+	height: 100%;
+	width: 100%;
+	border: 1px solid green;
+	overflow: hidden;
+}
+
+#no-scroll-div2 {
+	width: 100%;
+	max-height: 68px;
+	border: 1px solid blue;
+	overflow: auto;
+	padding-right: 15px;
+}
+
+.scrollable-element {
+	scrollbar-width: thin;
+}
+
+.scrollable-element {
+	scrollbar-width: thin;
+}
+
+.example::-webkit-scrollbar {
+	display: none;
+}
+
+.customeTable table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 75%;
+}
+
+.customeTable th {
+	background-color: rgb(46, 51, 56);
+	text-align: left;
+	padding: 3px;
+}
+
+.customeTable td {
+	text-align: left;
+	padding: 3px;
+	text-align: left;
+}
+
+.customeTable tr {
+	border-bottom: 1px solid #6c757d;
+}
+
+.white-link {
+	color: white; /* Set the text color to white */
+	text-decoration: none; /* Remove underline */
+}
+</style>
+
+<!-- Layout styles -->
+
+<!-- End layout styles -->
+
+<!-- Layout styles -->
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/js/Multiselect/bootstrap-multiselect.css"
+	type="text/css" />
+
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/js/Multiselect/bootstrap-multiselect.css"
+	type="text/css" />
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/dataTables.bootstrap.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/responsive.bootstrap4.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/buttons.bootstrap.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/Listing/adminlte.min.css">
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/fa/css/all.min.css">
+<!-- timepicker -->
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap/dist/css/bootstrap-timepicker.min.css">
+
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/resources/bowercomponents/font-awesome/css/font-awesome.min.css">
+
+<link
+	href="<%=request.getContextPath()%>/resources/css/sweetalert/sweetalert2.min.css"
+	rel="stylesheet" type="text/css">
+
+<style type="text/css">
+label
+:not
+ 
+(
+.form-check-label
+ 
+)
+:not
+ 
+(
+.custom-file-label
+ 
+)
+{
+font-size
+:
+ 
+0
+.75rem
+ 
+!
+important
+;
+
+
+}
+.btn-group {
+	height: 36px;
+}
+
+.card-title {
+	float: none !important;
+	text-align: center !important;
+	color: #fff !important;
+
+	/*     margin-bottom: 8% !important; */
+}
+
+.swal2-icon.swal2-success::after, .swal2-icon.swal2-success::before,
+	.swal2-icon.swal2-success .fix {
+	background: #191c24;
+}
+
+.swal2-icon.swal2-success .placeholder {
+	border: 6px solid green;
+}
+
+h2.swal2-modal .swal2-title {
+	color: #000000;
+}
+
+.swal2-modal .swal2-content {
+	color: #000000;
+}
+
+.swal2-modal {
+	border: 2px solid gray;
+	margin-left: 48%;
+	margin-top: 10%
+}
+</style>
+<!-- endinject -->
+<style type="text/css">
+.highcharts-background {
+	fill: black;
+}
+
+.highcharts-grid-line {
+	fill: none;
+	stroke: black;
+}
+
+h2.swal2-modal .swal2-title {
+	color: #000000;
+}
+
+.swal2-modal .swal2-content {
+	color: #000000;
+}
+
+.multiselect-container {
+	/* 	width: 100%; */
+	max-height: 200px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	background-color: #454d55;
+}
+
+::-webkit-scrollbar-track {
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+	border-radius: 8px;
+	background-color: #454d55;
+}
+
+::-webkit-scrollbar-thumb {
+	border-radius: 8px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+	background-color: #63676b;
+}
+</style>
+
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/static/assets/css/style.css">
+<!-- End layout styles -->
+<link rel="shortcut icon"
+	href="<%=request.getContextPath()%>/static/assets/images/favicon.ico" />
+<link rel="stylesheet" href="style.css">
+<!-- Fontawesome CDN Link For Icons -->
+<!-- <link rel="stylesheet" -->
+<!-- 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" /> -->
+</head>
+<body class="dark-mode">
+	<div class="nirvana-content-bg-color container-scroller"
+		style="margin-bottom: -20px">
+		<!-- partial:partials/_sidebar.jsp -->
+         
+		<!-- partial -->
+		<div
+			class="nirvana-content-bg-color container-fluid page-body-wrapper">
+			<jsp:include page="/WEB-INF/views/SoarSidebar.jsp" />
+			<jsp:include page="/WEB-INF/views/dashboardnavigation.jsp" />
+
+			<!-- partial -->
+			<div class="main-panel">
+				<div
+					class="nirvana-content-bg-color nirvana-stick-to-top content-wrapper"
+					style="margin-left: -9%">
+
+					<br>
+					
+						<div class="nirvana-card-color card-footer" style="margin-left: 15%;margin-bottom: 1%;height: 6%;margin-top: -2%;">
+						<div class="row">
+						
+							<div class="col-sm-12">
+
+								<div class="description-block">
+								  <div class="row" style="margin-left: -8%;">
+								    <div class="col text-center">
+								      <h3>Alerts</h3>
+								    </div>
+								  </div>
+								</div>
+
+							</div>													
+						</div>
+					</div>
+
+					<div class="row" style="margin-left: 14%;">
+						<div class="col-md-5 grid-margin stretch-card"
+							style="max-height: 347px;">
+							<div class="nirvana-card-color card">
+								<div class="card-block">
+									<br>
+									<h4 class="card-title">
+										Severity levels &nbsp; <i class="fa fa-spinner fa-spin"
+											id="headerspinner4" style="font-size: 24px"></i>
+									</h4>
+
+									<div class="card-text">
+										<center>
+											<canvas id="pieChartdevicetype"></canvas>
+
+										</center>
+
+									</div>
+									<div class="card-text" style="display: none; padding: 3%;"
+										id="topthreatscardbody8">
+										<div class="example customeTable" id="legendTablepieunique"
+											style="max-height: 218px; overflow: auto; min-height: 218px;"></div>
+									</div>
+								</div>
+								<div class="nirvana-card-color card-footer"
+									id="topthreatscardfooter1">
+									<div class="example customeTable" id="legendhost"
+										style="max-height: 97px; overflow: auto;"></div>
+								</div>
+							</div>
+
+						</div>
+						<div class="col-md-7 grid-margin stretch-card"
+							style="max-height: 347px;">
+
+							<div class="nirvana-card-color card" style="max-height: 98%;">
+								<div class="card-body">
+									<h4 class="card-title">
+										Alerts by name&nbsp; <i class="fa fa-spinner fa-spin"
+											id="headerspinner5" style="font-size: 24px"></i>
+									</h4>
+
+
+
+									<div class="box-body" style="height: 92%; overflow-y: auto;">
+										<div class="table-responsive">
+											<table class="table" id="EventAllDetails1"
+												style="width: 100%">
+
+
+												<thead>
+													<tr>
+														<th width='200px'
+															style="border: 2px inset '#2E3338'; background-color: #2E3338; color: white;">
+															Rule name</th>
+														<th width='300px'
+															style="border: 2px inset '#2E3338'; background-color: #2E3338; color: white;">
+															Count</th>
+													</tr>
+												</thead>
+											</table>
+
+
+										</div>
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row" style="margin-left: 14%;">
+
+						<div class="nirvana-card-color card"
+							style="width: 99%; margin-left: 1%;" id="tohideonloadid">
+
+<!-- 							<div class="card-header" id="detailsHead"> -->
+<!-- 								<center> -->
+<!-- 									<h3 class="card-title">Alert Listing</h3> -->
+<!-- 								</center> -->
+<!-- 							</div> -->
+
+
+							<div class="box-body" style="height: -1%; overflow-y: auto;">
+								<i class="fa fa-spinner fa-spin" id="loaderrrrlist"
+									style="font-size: 47px; position: absolute; left: 51%; top: 46%; display: none;"></i>
+								<div>
+									<table class="table table-bordered table-hover"
+										id="Rulelisting" style="width: 100%">
+										
+										<col style="width: 5%">
+										<col style="width: 5%">
+										<col style="width: 5%">
+										<col style="width: 5%">
+										<col style="width: 5%">
+										<col style="width: 5%">
+
+<!-- 										<thead> -->
+<!-- 											<tr> -->
+<!-- 											    <th>Action</th> -->
+<!-- 												<th>Timestamp</th> -->
+<!-- 												<th>Rule</th> -->
+<!-- 												<th>Severity</th> -->
+<!-- 												<th>Risk Score</th> -->
+<!-- 												<th>Reason</th> -->
+<!-- 												<th>Host</th> -->
+
+<!-- 											</tr> -->
+<!-- 										</thead> -->
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal fade bs-example-modal-lg modal-default1111"
+						id="modal-Procedure" tabindex="-1" role="dialog"
+						aria-labelledby="myLargeModalLabel" aria-hidden="true"
+						style="margin-left: 5%">
+						<div class="modal-dialog" style="width: 180%;">
+							<div class="nirvana-card-color modal-content"
+								style="width: 120%; border: 2px solid #A9A9A900; background-color: #191c24; margin-left: -20%; overflow-x: auto; height: 100%;">
+								<div class="modal-header" style="background-color: #20223c;">
+
+									<h4 class="modal-title" id="myLargeModalLabel"
+										style="margin-right: 45%">Select Date</h4>
+
+								</div>
+								<div class="modal-body" style="width: fit-content; padding: 5%;">
+
+									<div class="row">
+										<div class="col-sm-6">
+											<a href="#" onclick='onclickdropdwn("Today");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Today</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 24 hours");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													24 hours</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("This week");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>This
+													week</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 7 days");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													7 days</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 15 minutes");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													15 minutes</span></a><br>
+											<br>
+
+
+										</div>
+										<div class="col-sm-6">
+											<a href="#"
+												onclick='onclickdropdwn("Last 30 days");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													30 days</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 30 minutes");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													30 minutes</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 90 days");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													90 days</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 1 hour");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													1 hour</span></a><br>
+											<br> <a href="#"
+												onclick='onclickdropdwn("Last 1 year");return false;'><span
+												class="nirvana-summary-value" style='color: #71aaf1cc;'>Last
+													1 year</span></a><br>
+											<br>
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+                    
+                    						<div class="modal fade bs-example-modal-lg modal-default1111"
+							id="ActionableModal11" tabindex="-1" role="dialog"
+							aria-labelledby="myLargeModalLabel" aria-hidden="true"
+							style="margin-left: 5%">
+							<div class="modal-dialog" style="width: 180%;">
+								<div class="modal-content"
+									style="width: 169%; border: 2px solid #A9A9A9; background-color: #191c24; margin-left: -35%">
+									<div class="modal-header" style="background-color: #335476;">
+										<button type="button" class="close" data-bs-dismiss="modal"
+											aria-label="Close"
+											style="margin-right: -102%; margin-top: -1%">
+											<span aria-hidden="true">&times;</span>
+										</button>
+										<h4 class="modal-title" id="myLargeModalLabel"
+											style="margin-right: 89%; text-align: center;">Actionable</h4>
+
+									</div>
+
+									<div class="modal-body" style="overflow-y: scroll; margin-right: -140%">
+										
+											
+
+   					<div class="row">
+						<div class="col-md-5 " style="width: 100%">
+							<div class="nirvana-card-color card">
+
+
+
+								<div class="card-block"
+									style="padding-top: 3%; padding-left: 3%; padding-right: 3%;">
+
+									<div class="row">
+										<input type="hidden" name="iphidden" id="iphidden" /> <input
+											type="hidden" name="branchhidden45" id="branchhidden45" />
+										<div class="col-md-6">
+
+										<div class="form-group"> 
+												<label for="type">Action :</label> <select id="Action"
+													class="form-control"" onClick="getTypeAction(this.value)">
+													<option value="">Please Select</option>
+<!-- 													<option value="Account Enrichment">Account Enrichment</option> -->
+													<option value="Block Account">Block Account</option>
+<!-- 													<option value="Block Email">Block Email</option> -->
+<!-- 													<option value="Block File">Block File</option> -->
+<!-- 													<option value="Block Indicators">Block Indicators</option> -->
+													<option value="Block IP">Block IP</option>
+													<option value="Block URL">Block URL</option>
+													<option value="Unblock IP">Unblock IP</option>
+													<option value="Application Blacklist">Application Blacklist</option>
+													<option value="Application Whitelist">Application Whitelist</option>
+<!-- 													<option value="CVE Enrichment">CVE Enrichment</option> -->
+<!-- 													<option value="Detonate File">Detonate File</option> -->
+<!-- 													<option value="Detonate URL">Detonate URL</option>  -->
+<!-- 													<option value="Domain Enrichment">Domain Enrichment</option> -->
+<!-- 													<option value="Email Address Enrichment">Email Address Enrichment</option> -->
+<!-- 													<option value="Endpoint Enrichment">Endpoint Enrichment</option> -->
+<!-- 													<option value="Entity Enrichment">Entity Enrichment</option> -->
+<!-- 													<option value="Extract Indicators From File">Extract Indicators From File</option> -->
+<!-- 													<option value="File Enrichment - File reputation">File Enrichment - File reputation</option> -->
+<!-- 													<option value="File Enrichment">File Enrichment</option> -->
+<!-- 													<option value="Get endpoint details">Get endpoint details</option> -->
+<!-- 													<option value="Get File Sample By Hash">Get File Sample By Hash</option> -->
+<!-- 													<option value="Get File Sample From Path">Get File Sample From Path</option> -->
+<!-- 													<option value="Get host forensics">Get host forensics</option>  -->
+<!-- 													<option value="Get Original Email">Get Original Email</option> -->
+<!-- 													<option value="IP Enrichment - External">IP Enrichment - External</option> -->
+<!-- 													<option value="IP Enrichment">IP Enrichment</option> -->
+<!-- 													<option value="IP Enrichment - Internal">IP Enrichment - Internal</option> -->
+<!-- 													<option value="Isolate Endpoint">Isolate Endpoint</option> -->
+<!-- 													<option value="Retrieve File from Endpoint">Retrieve File from Endpoint</option> -->
+<!-- 													<option value="Search And Delete Emails">Search And Delete Emails</option> -->
+<!-- 													<option value="Search Endpoint by CVE">Search Endpoint by CVE</option> -->
+<!-- 													<option value="Search Endpoints By Hash">Search Endpoints By Hash</option> -->
+<!-- 													<option value="Threat Hunting">Threat Hunting</option> -->
+<!-- 													<option value="Unisolate Endpoint">Unisolate Endpoint</option> -->
+<!-- 													<option value="URL Enrichment">URL Enrichment</option>  -->
+												</select>
+											</div>
+
+										</div>
+
+										<div class="col-md-6">
+											<div class="form-group">
+												<label for="Type">Type :</label>
+												<div class="form-group">
+													<input type='text' name='Type' class='form-control'
+														id='type' placeholder="Enter Response " />
+												</div>
+											</div>
+										</div>
+										
+										<div class="col-md-6" id="acntenc" style="display: none"> 
+											<div class="form-group">
+												<label for="uname">Account Enrich :</label>
+												<div class="form-group">
+													<input type='text' name='accountEnrichment' class='form-control'
+														placeholder="Enter Account Enrichment" id='accountEnrichment'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="username" style="display: none"> 
+											<div class="form-group">
+												<label for="uname">Username :</label>
+												<div class="form-group">
+													<input type='text' name='uname' class='form-control'
+														placeholder="Enter user Name" id='username1'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+<!-- 										======================================== -->
+										
+										
+										
+										<div class="col-md-6" id="email" style="display: none"> 
+											<div class="form-group">
+												<label for="ename">Email :</label>
+												<div class="form-group">
+													<input type='text' name='Email' class='form-control'
+														placeholder="Enter Email" id='Email'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="fle" style="display: none"> 
+											<div class="form-group">
+												<label for="uname">Select File :</label>
+												<div class="form-group">
+													<input type='file' name='uname' class='form-control'
+														 id='file'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="bip" style="display: none"> 
+											<div class="form-group">
+												<label for="bip">IP :</label>
+												<div class="form-group">
+													<input type='text' name='ip' class='form-control'
+														placeholder="Enter IP" id='BlockIp'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+									
+										
+										<div class="col-md-6" id="ubip" style="display: none"> 
+											<div class="form-group">
+												<label for="bip">IP :</label>
+												<div class="form-group">
+													<input type='text' name='ip' class='form-control'
+														placeholder="Enter IP" id='UnblockIP'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+											<div class="col-md-6" id="dip" style="display: none"> 
+											<div class="form-group">
+<!-- 												<label for="bip">Block IP :</label> -->
+												<div class="form-group">
+<!-- 													<input type='hidden' name='ip' value="192.168.0.224" class='form-control' -->
+<!-- 														placeholder="Enter IP" id='clientip' -->
+<!-- 														 /> -->
+												</div>
+											</div> 
+										</div>
+										
+										<div class="col-md-6" id="ulr" style="display: none"> 
+											<div class="form-group">
+												<label for="ulr">URL :</label>
+												<div class="form-group">
+													<input type='text' name='ulr' class='form-control'
+														placeholder="Enter URL" id='URL'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="blapppath" style="display: none"> 
+											<div class="form-group">
+												<label for="blapppath">Application Path/ Name :</label>
+												<div class="form-group">
+													<input type='text' name='APPPATH' class='form-control'
+														placeholder="Enter Application Path/ Name" id='APPPATH'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="wlapppath" style="display: none"> 
+											<div class="form-group">
+												<label for="wlapppath">Application Path/ Name :</label>
+												<div class="form-group">
+													<input type='text' name='WLAPPPATH' class='form-control'
+														placeholder="Enter Application Path/ Name" id='WLAPPPATH'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="hfile" style="display: none"> 
+											<div class="form-group">
+												<label for="hfile">File :</label>
+												<div class="form-group">
+													<input type='file' name='fle' class='form-control'
+														placeholder="Enter user Name" id='fle'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										
+										
+										<div class="col-md-6" id="dfile" style="display: none"> 
+											<div class="form-group">
+												<label for="dfile">File :</label>
+												<div class="form-group">
+													<input type='file' name='dfile' class='form-control'
+														id='dfle'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										
+										<div class="col-md-6" id="durl" style="display: none"> 
+											<div class="form-group">
+												<label for="durl">URL :</label>
+												<div class="form-group">
+													<input type='text' name='durl' class='form-control'
+														placeholder="Enter url" id='Durl'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="Ademail" style="display: none"> 
+											<div class="form-group">
+												<label for="Ademail">Email Address :</label>
+												<div class="form-group">
+													<input type='email' name='Ademail' class='form-control'
+														placeholder="Enter Email Address" id='Addemail'
+														 />
+												</div>
+											</div> 
+										</div> 
+										
+										<div class="col-md-6" id="efile" style="display: none"> 
+											<div class="form-group">
+												<label for="efile">File :</label>
+												<div class="form-group">
+													<input type='file' name='efle' class='form-control'
+														 id='efle'
+														 />
+												</div>
+											</div> 
+										</div> 
+										 
+										
+										
+										
+
+									</div>
+									
+									
+									
+									
+
+										</div>
+					
+
+									<div class="row" style="margin-left: -4%; margin-top: 3%;">
+										<br> <br>
+										<center>
+											<input type="button" class="btn btn-primary m-t-10"
+												id="submit-action" name="submit-action" value="Submit"
+												tabindex="9"><i class="fa fa-spinner fa-spin"
+												id="headerspinner" style="font-size: 24px; display: none;"></i></input>&nbsp;
+											<input type="reset" class="btn btn-primary m-t-10"
+												id="reset-action" name="reset-action" value="Reset"
+												tabindex="10">
+										</center>
+									</div>
+													
+	</div>
+													<br>
+
+
+
+												</div>
+												<div class="col-md-2"></div>
+											</div>
+
+
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+
+			</div>
+		</div>
+	</div>
+	<jsp:include page="/WEB-INF/views/controlsidebar.jsp" />
+	<script
+		src="<%=request.getContextPath()%>/static/assets/resources/autocomplete/jquery-3.6.0.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/static/assets/resources/autocomplete/jquery-ui.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/css/JQueryBuilder/bootstrap.bundle.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/static/assets/js/soaralerts.js"></script>
+	<script src="<%=request.getContextPath()%>/static/assets/js/scope.js"></script>
+	<script src="https://code.highcharts.com/highcharts.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/js/accessibility.js"></script>
+	<script src="<%=request.getContextPath()%>/static/assets/js/chart.js"></script>
+	<!-- endinject -->
+	<!-- Plugin js for this page -->
+	<script
+		src="<%=request.getContextPath()%>/static/assets/vendors/chart.js/Chart.min.js"></script>
+	<!-- Font Awesome Icons -->
+
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/date-fns/1.30.1/date_fns.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/adminlte.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/static/assets/vendors/jvectormap/jquery-jvectormap.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/static/assets/vendors/jvectormap/jquery-jvectormap-world-mill-en.js"></script>
+
+	<script
+		src="<%=request.getContextPath()%>/resources/bowercomponents/datatables.net/js/jquery.dataTables.min.js"></script>
+
+
+	<!-- Datepickeer -->
+	<script
+		src="<%=request.getContextPath()%>
+			/resources/bowercomponents/bootstrap-daterangepicker/daterangepicker.js">
+		
+	</script>
+	<!-- datepicker -->
+
+
+
+	<script
+		src="<%=request.getContextPath()%>/resources/bowercomponents/bootstrap-datetimepicker-master/js/bootstrap-datetimepicker.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/bowercomponents/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/dataTables.responsive.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/responsive.bootstrap4.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/dataTables.buttons.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/buttons.bootstrap.min.js"></script>
+
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/jszip.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/pdfmake.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/pdfmake.min_backup.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/vfs_fonts.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/buttons.html5.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/buttons.print.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/dataTables.select.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/Listing/buttons.colVis.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/static/fnFindCellRowIndexes.js"></script>
+	<script type="text/javascript"
+		src="<%=request.getContextPath()%>/resources/js/Multiselect/bootstrap-multiselect.min.js"></script>
+	<script
+		src="<%=request.getContextPath()%>/resources/js/sweetalert/sweetalert2.min.js"></script>
+</body>
+</html>

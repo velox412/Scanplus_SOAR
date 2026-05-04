@@ -1,0 +1,653 @@
+.parent-drawflow {
+  display: flex;
+  overflow: hidden;
+  touch-action: none;
+  outline:none;
+  border-radius: 10px;
+}
+
+.drawflow {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  user-select: none;
+  perspective: 0;
+}
+
+.drawflow .parent-node {
+  position: relative;
+
+}
+
+/* .drawflow .drawflow-node { */
+/*   display: flex; */
+/*   align-items: center; */
+/*   position: absolute; */
+/*   background: cyan; */
+/*   width: 160px; */
+/*   min-height: 40px; */
+/*   border-radius:4px; */
+/*   border: 2px solid black; */
+/*   color: black; */
+/*   z-index: 2; */
+/*   padding: 15px; */
+/* } */
+
+
+.drawflow-node {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  background: cyan;
+  width: 45px; /* Set a fixed width to maintain the circular shape */
+  height: 60px; /* Set a fixed height to maintain the circular shape */
+  border-radius: 50%; /* Make it a circle */
+  border: 2px solid black;
+  color: black;
+  z-index: 2;
+  padding: 0; /* Remove padding or adjust as needed */
+  box-sizing: border-box; /* Include border in the total width and height */
+}
+
+
+.drawflow .drawflow-node.selected {
+  background: red;
+}
+.drawflow .drawflow-node:hover {
+  cursor: move;
+}
+
+.drawflow .drawflow-node .inputs, .drawflow .drawflow-node .outputs {
+  width: 0px;
+}
+
+.drawflow .drawflow-node .drawflow_content_node {
+  width: 310%;
+  display: block;
+}
+
+.drawflow .drawflow-node .input, .drawflow .drawflow-node .output {
+
+  position: relative;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  border: 2px solid black;
+  cursor: crosshair;
+  z-index: 1;
+  margin-bottom: 5px;
+}
+
+.drawflow .drawflow-node .input {
+  left: -22px;
+  top: 2px;
+  background: yellow;
+}
+
+
+
+
+
+
+
+.drawflow .drawflow-node .output {
+  right: 0px;
+  top: 2px;
+}
+
+.drawflow svg {
+  z-index: 0;
+  position: absolute;
+  overflow: visible !important;
+}
+
+.drawflow .connection {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1 / 1;
+  
+}
+
+.main-path {
+  fill: #3498db; /* Set the initial fill color or any other styles */
+}
+
+
+.drawflow .main-path {
+  fill: none;
+  stroke-width: 5px;
+  stroke: steelblue;
+}
+
+
+.drawflow .connection .main-path{
+  fill: none;
+  stroke-width: 2px;
+  stroke: #595258;
+  pointer-events: all;
+  
+}
+
+
+
+.drawflow .connection .main-path.progress {
+  stroke: #08f311;
+  transition: stroke 0.5s ease;
+}
+
+
+/* .main-path.progress { */
+/*   fill: #119926; Set the progress fill color or any other styles */
+/*   transition: fill 0.5s ease; Add a smooth transition effect */
+/* } */
+
+
+
+.drawflow .connection .main-path:hover {
+  stroke: #595258;
+  cursor: pointer;
+}
+
+.drawflow .connection .main-path.selected {
+  stroke: #43b993;
+}
+
+.drawflow .connection .point {
+  cursor: move;
+  stroke: black;
+  stroke-width: 2;
+  fill: white;
+  pointer-events: all;
+}
+
+.drawflow .connection .point.selected, .drawflow .connection .point:hover {
+  fill: #1266ab;
+}
+
+
+
+
+.drawflow-delete {
+  position: absolute;
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: black;
+  color: white;
+  z-index: 4;
+  border: 2px solid white;
+  line-height: 30px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 50%;
+  font-family: monospace;
+  cursor: pointer;
+}
+.drawflow .drawflow-delete {
+  margin-left: -15px;
+  margin-top: 15px;
+}
+
+.parent-node .drawflow-delete {
+  right: -15px;
+  top: -15px;
+}
+
+
+/* add node   */
+
+.drawflow-add {
+  position: absolute;
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: black;
+  color: white;
+  z-index: 4;
+  border: 2px solid white;
+  line-height: 30px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 50%;
+  font-family: monospace;
+  cursor: pointer;
+}
+.drawflow > .drawflow-add {
+  margin-left: -15px;
+  margin-top: 15px;
+}
+
+.parent-node .drawflow-add {
+  left: -15px;
+  top: -15px;
+}
+
+
+ .start p {
+      margin-left: 7px;
+      margin-top: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      position: relative;
+    }
+    
+    
+
+.stop p{
+	margin-left: 7px;
+    margin-top: 11px;
+    font-size: 15px;
+    font-weight: bold;
+     position: relative;
+}
+
+.startUser p{
+	margin-left: 7px;
+    margin-top: -68px;
+    font-size: 15px;
+    font-weight: bold;
+     position: relative;
+}
+
+
+.text-center p{
+	
+	text-align: center !important;
+	
+}
+
+
+
+
+
+
+/* */
+
+ .choices-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 0px;
+  cursor: pointer;
+}
+
+.action-node {
+  display: flex;
+  flex-direction: column;
+  width: 170px;
+  height: 105px;
+  background-color: #ffffff;
+  border: 3px solid #cccccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.header
+ {
+  flex: 1;
+  background-color: #747171;
+  border-bottom: 1px solid #cccccc;
+  border-radius: 10px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.footer {
+  flex: 1;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #cccccc;
+  border-radius: -30px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.body {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f2f2;
+  border-radius: -5px 0px 10px 10px;
+  flex: 1; /* adjust the height here */
+}
+
+.titleAction {
+  font-size: 17px;
+  font-weight: 100;
+  text-align: center;
+}
+
+
+/* action node end */
+.margin {
+    margin-right: 204px;
+}
+
+
+
+
+/* condition node */
+
+
+.choices-wrappercondition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 139%;
+  height: 77px;
+  background-color: #382248;
+  border: 2px solid #7c45a5;
+  border-radius: 5px;
+  transform: rotate(40deg);
+  margin-left: -17px;
+  margin-top: 5px;
+}
+
+.condition-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 77px;
+  background-color: #382248;
+/*   border: 7px solid #efefef; */
+  border-radius: 5px;
+  transform: rotate(-40deg);
+  cursor: pointer;
+}
+
+.condition-node:hover {
+  background-color: #382248;
+}
+
+.titlecondition {
+  font-size: 16px;
+  font-weight: bold;
+  color: rgba(250, 250, 250, 0.7);
+}
+
+.choose {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* User choice */
+
+.user-choice-node {
+    background-color: #44172a; /* Green background color */
+     border: 2px solid #903a5e;
+    border-radius: 50%; /* Circular shape */
+    color: white; /* White text color */
+    display: inline-block; /* Inline-block display to adjust width and height */
+    font-size: 1rem; /* Set font size */
+    font-weight: bold; /* Set font weight */
+    height: 6rem; /* Set height */
+    line-height: 6rem; /* Vertically center text */
+    text-align: center; /* Horizontally center text */
+    width: 6rem; /* Set width */
+    margin-left: -13px;
+    margin-top: 7px;
+    cursor: pointer;
+}
+
+.titleuser {
+    display: block; /* Make span a block element to take up full width */
+    margin: 0; /* Remove any margin */
+}
+
+
+
+/* Palybook */
+
+
+.choices-wrapperplaybook {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  cursor: pointer;
+}
+
+.playbook-node {
+  display: flex;
+  flex-direction: column;
+  width: 160px;
+  height: 87px;
+  background-color: #ffffff;
+  border: 3px solid #cccccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.header-playbook
+ {
+  flex: 1;
+  background-color: #0a1423;
+  border-bottom: 1px solid #cccccc;
+  border-radius: 10px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.footer {
+  flex: 1;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #cccccc;
+  border-radius: -30px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.body {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f2f2;
+  border-radius: -5px 0px 10px 10px;
+  flex: 1; /* adjust the height here */
+}
+
+.titlePlaybook {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+/* playbook node end */
+
+/* task */
+
+.choices-wrappertask {
+  display: flex;
+  justify-content: center;
+  margin-top: 0px;
+  cursor: pointer;
+}
+
+.task-node {
+  display: flex;
+  flex-direction: column;
+  width: 170px;
+  height: 105px;
+  background-color: #ffffff;
+  border: 3px solid #cccccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.header-task
+ {
+  flex: 1;
+  background-color: #ff9800;
+  border-bottom: 1px solid #cccccc;
+  border-radius: 10px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.footer {
+  flex: 1;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #cccccc;
+  border-radius: -30px 10px 0px 0px;
+  height: 20px; /* adjust the height here */
+}
+
+.body {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f2f2;
+  border-radius: -5px 0px 10px 10px;
+  flex: 1; /* adjust the height here */
+}
+
+.titleTask {
+  font-size: 17px;
+  font-weight: 100;
+  text-align: center;
+}
+
+
+
+/*--------*/
+
+/* .container { */
+/*   max-width: 500px; */
+/*   margin: 0 auto; */
+/* } */
+
+.row {
+  margin-top: 20px;
+}
+
+/* .col { */
+/*   background-color: #f2f2f2; */
+/*   padding: 20px; */
+/*   border-radius: 5px; */
+/*   text-align: center; */
+/* } */
+
+.text-center {
+  margin-top: 0;
+}
+
+.condition-new {
+  background-color: #1b365f;
+  color: white;
+  padding: 13px 32px;
+  text-align: center;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 9px -3px;
+  cursor: pointer;
+  width: 98%;
+  margin-left: 1px;
+  margin-top: 10px;
+}
+
+
+
+/*---*/
+
+/* .condition-new { */
+/*   cursor: pointer; */
+/*   color: #007bff; */
+/*   text-decoration: underline; */
+/*   display: inline-block; */
+/*   */
+/* } */
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.condition-box {
+  border: 1px solid #3b5a7a;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.heading {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.left-value,
+.right-value {
+  font-size: 14px;
+  margin-top: 8px;
+  margin-left: 41%;
+  cursor: pointer;
+}
+
+.comparison {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  margin-left: 12%;
+}
+
+.operator {
+  display: inline-block;
+  padding: 4px 8px;
+  margin: 10px;
+  border-radius: 4px;
+  background-color: #403c3c;
+  cursor: pointer;
+}
+
+.operator.selected {
+  background-color: #403c3c;
+}
+
+
+
+/* side bar */
+/* Style for the container */
+.wra {
+    width: 15%;
+    height: 79%;
+    background-color: #0a111d;
+    position: fixed;
+    top: 19%;
+    left: 6px;
+}
+
+/* Style for the sidebar */
+.w3-sidebar {
+    width: 100%;
+}
+
+/* Style for the title */
+.title {
+    color: #fff;
+    background-color: #1e2631;
+    padding: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Style for the list items */
+.list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item {
+    padding: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.item:hover {
+    background-color: #39424f;
+}
+
+
+
+
+
+
+

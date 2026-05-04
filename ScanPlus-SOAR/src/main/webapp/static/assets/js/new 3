@@ -1,0 +1,174 @@
+package velox.co.in.siem.dao;
+
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+
+import org.hibernate.Criteria;
+import org.hibernate.Query;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.ProjectionList;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.transform.Transformers;
+import org.json.JSONArray;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import ATM.DeviceType;
+import velox.co.in.siem.model.ManageUserScope;
+import velox.co.in.siem.model.add_device;
+import velox.co.in.siem.model.add_rule;
+import velox.co.in.siem.model.devicetype_details;
+import velox.co.in.siem.model.siem_events_merged_all;
+import velox.co.in.siem.model.siem_events_todays_stats;
+
+@Repository("dashboardlist_dao")
+@Transactional
+public class DashboardListingDaoImpl extends AbstractDao<Integer, siem_events_merged_all>
+		implements DashboardListingDao {
+
+	@Autowired
+	SessionFactory sessionFactory;
+
+	@Override
+	public JSONArray getListing(String ip) {
+		System.out.println("Inside dashboarddeviceserviceImpl getAuthentication method");
+
+		List totalRowCount = null;
+		JSONArray array1 = new JSONArray();
+		System.out.println("Inside the getthreaViewer ...!!!");
+		String types="";
+		try {
+			HashMap<String, String> hm = DeviceType.hm;
+			System.out.println("Before Projection List ");
+			Session s = getSession();
+			
+				
+			//System.out.println("typesss araa =" + types);
+			Criteria crit = getSession().createCriteria(siem_events_merged_all.class);
+			ProjectionList proList = Projections.projectionList();
+			proList.add(Projections.property("r_time"));
+			proList.add(Projections.property("ip_address"));
+			proList.add(Projections.property("l_datasource"));
+			proList.add(Projections.property("l_source_ip"));
+			proList.add(Projections.property("l_destination_ip"));
+			proList.add(Projections.property("l_param"));
+			proList.add(Projections.property("l_value"));
+			proList.add(Projections.property("l_msg"));
+			proList.add(Projections.property("l_count"));
+			proList.add(Projections.property("l_threat"));
+			crit.setProjection(proList);
+
+			//Calendar cal = Calendar.getInstance();
+			//cal.add(Calendar.HOUR, -24);
+			//Date date = cal.getTime();
+			//Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+			String s1="r_time >='2020-12-03 16:35:02' AND r_time <='2020-12-04 16:35:02'";
+			crit.add(Restrictions.sqlRestriction(s1));
+			//crit.add(Restrictions.gt("r_time", date));
+			//crit.add(Restrictions.lt("r_time", timestamp));
+			if (!ip.equalsIgnoreCase("all")) {
+				crit.add(Restrictions.eq("ip_address", ip));
+			}
+
+			List<Object[]> lis = crit.list();
+			for (Object[] objects : lis) {
+				JSONArray array = null;
+				array = new JSONArray();
+				siem_events_merged_all commandList = null;
+				commandList = new siem_events_merged_all();
+				array.put(objects[0]);
+				//commandList.setIp_address(objects[1].toString());
+				
+				array.put(objects[1]);
+				//String ip11 = objects[1].toString();
+				//System.out.println("IPP:"+ip11);
+//				Criteria crit11 = getSession().createCriteria(add_device.class);
+//				ProjectionList proList11= Projections.projectionList();
+//
+//				proList11.add(Projections.property("device_type"));
+//				crit11.setProjection(proList11);
+//				crit11.add(Restrictions.eq("device_ip",ip11));
+//				
+//				List totalRowCount1 = crit11.list();
+//				System.out.println("The Count is :- "+totalRowCount1.toString());
+//				array.put(totalRowCount1);
+				String ip11 = objects[1].toString();
+			String d_type = hm.get(ip11);
+				System.out.println("The Device Type =:- " + d_type);
+				array.put(d_type);
+//				array.put(objects[2]);
+				array.put(objects[3]);
+				array.put(objects[4]);
+				array.put(objects[5]);
+				array.put(objects[6]);
+				array.put(objects[8]);
+			array.put(objects[7]);
+			//	array.put("<button class='btn btn-info edit-data' data-target='#modal-editdevice' data-toggle='modal' onclick='view(\"" + objects[1].toString() + "\")'><i class='mdi mdi-table-edit'></button>");
+				
+				String threat = objects[9].toString();
+				
+				String isThreat = "";
+				if (threat.equalsIgnoreCase("na") || threat.equalsIgnoreCase("")) {
+					isThreat = "false";
+				} else {
+					isThreat = "true";
+				}
+				
+				array.put(isThreat);
+		
+				array1.put(array);
+				
+			}
+			
+
+		} catch (Exception e) {
+			System.out.println("Exception in ApplicationUserController getCommandReportDao method: " + e);
+			e.printStackTrace();
+		}
+		// System.out.println("jsonarray"+array1);
+		return array1;
+	}
+
+	@Override
+	public JSONArray editmsg(String rulename) {
+		List<siem_events_merged_all> finalList = new ArrayList();
+		JSONArray jarray = new JSONArray();
+		JSONArray array1 = new JSONArray();
+		
+
+		try {
+			
+			System.out.println("Before Projection List ");
+			Session s = getSession();
+
+			System.out.println("s =" + s);
+			Criteria crit = getSession().createCriteria(siem_events_merged_all.class);
+			crit = crit.setProjection(
+					Projections.projectionList().add(Projections.property("l_msg")));
+							crit.add(Restrictions.eq("ip_address", rulename));
+			@SuppressWarnings("unchecked")
+			//List<Object[]> lis = crit.list();
+			List totalRowCount = crit.list();
+			System.out.println("The Count is :- "+totalRowCount.toString());
+			array1.put(totalRowCount);
+			
+
+			
+
+		} catch (Exception e) {
+			System.out.println("Exception in ApplicationUserController getCommandReportDao method: " + e);
+			e.printStackTrace();
+		}
+//		System.out.println("jsonarray"+finalList);
+		return array1;
+	}
+
+}

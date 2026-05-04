@@ -1,0 +1,66 @@
+$(function() {
+            $("#functionname").multiselect({
+            buttonWidth: '100%',
+                    includeSelectAllOption: true,
+                    enableFiltering: true,
+            });
+            
+            $("#branchname1").multiselect({
+                    buttonWidth: '100%',
+                    includeSelectAllOption: true,
+                    enableFiltering: true,
+                });
+                
+                
+                
+                var getSource = 'getBranchForAlertConfig';
+                                    
+                                    $.ajax({
+                    url: getSource,
+                    type: 'POST',
+                    dataType: 'json'
+
+            }).done(function(data) {
+//alert("Branch Names: "+data);
+                    var d = data;
+//       alert(d);
+            var length = d.length;
+            var html = '<select id="branchname1"  class="form-control"  data-toogle="tooltip" name="branchname1" multiple="multiple" >';
+            for (var i = 0; i < length; i++) {
+            html += '<option value="' + d[i] + '">' + d[i]
+                    + '</option>';
+                                    }
+                                    
+                                    document.getElementById("branch1").innerHTML = html;
+                                        $("#branchname1").multiselect({
+                    buttonWidth: '100%',
+                    includeSelectAllOption: true,
+                    enableFiltering: true,
+                                            });
+                                                });
+                                                
+                                                
+                                                
+                                                
+                                                
+                                                });
+                                                
+                                                $(document).ready(function() {
+                    $('.timepicker12').timepicker({
+            use24hours: true,
+                    showMeridian: false,
+                    timeFormat: "HH:mm",
+                    language: 'en',
+                    weekStart: 1,
+                    todayBtn: 0,
+                    autoclose: 1,
+                    todayHighlight: 1,
+                    startView: 1,
+                    minView: 0,
+                    maxView: 1,
+                    forceParse: 0
+                                        });
+                                        
+                                        
+                                            
+                                            });

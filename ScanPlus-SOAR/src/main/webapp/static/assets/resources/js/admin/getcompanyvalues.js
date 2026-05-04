@@ -1,0 +1,30 @@
+/* 
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+
+window.onload = function() {
+//alert("onloadfunction");
+    var getCompany='getCompanyValues';
+
+    $.ajax({
+
+        url :getCompany,
+        type : 'POST',
+        dataType:'json'
+
+}).done(function(data) {
+//alert(data);
+      var d = data;
+  //     alert(d);
+       var length=d.length;
+        var html =" <option value=''>--Select Company--</option>";
+        for (var i = 0; i < length; i++) {
+            html += '<option value="' +d[i]+ '">' + d[i]
+            + '</option>';
+        }
+
+        document.getElementById("cname").innerHTML=html;
+    });
+}

@@ -1,0 +1,165 @@
+body {
+    padding-top: 80px; /* Adjust as per your navbar height */
+}
+
+.menu__logo img {
+    max-height: 27px; /* Example logo height */
+}
+
+.navbar-nav .menu-item {
+    margin-right: 10px; /* Adjust spacing between menu items */
+}
+
+.dropdown-menu {
+    display: none; /* Hide dropdown menu by default */
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-menu a {
+    color: #333;
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+
+/* Custom styles for the navbar */
+.navbar {
+    background-color: #101f37; /* Change background color */
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: #ffffff; /* Change text color for links */
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+    color: #ffffff; /* Change text color on hover */
+}
+
+.navbar-light .navbar-toggler-icon {
+    background-color: #ffffff; /* Change color of the toggler icon */
+}
+
+.dropdown-menu {
+    background-color: #ffffff; /* Change background color of dropdown menu */
+}
+
+.dropdown-menu a {
+    color: #333; /* Change text color of dropdown items */
+}
+
+.dropdown-menu a:hover {
+    background-color: #f0f0f0; /* Change background color on hover */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.custom-scrollbar-js,
+.custom-scrollbar-css {
+  height: 200px;
+}
+
+
+/* Custom Scrollbar using CSS */
+.custom-scrollbar-css {
+  overflow-y: scroll;
+}
+
+/* scrollbar width */
+.custom-scrollbar-css::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* scrollbar track */
+.custom-scrollbar-css::-webkit-scrollbar-track {
+  background: #eee;
+}
+
+/* scrollbar handle */
+.custom-scrollbar-css::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+  background-color: #00d2ff;
+  background-image: linear-gradient(to top, #00d2ff 0%, #3a7bd5 100%);
+}
+
+
+
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border: 1px solid #444;
+}
+
+th {
+  background-color: #000713;
+}
+
+.green {
+  color: green;
+}
+
+.button {
+  background-color: #337ab7;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.button:hover {
+  background-color: #286090;
+}
+
+
+
+
+
+
+
